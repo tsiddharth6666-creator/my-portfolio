@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>Siddharth Kacharu Tribhuvan — Operations, Supply Chain &amp; Web Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Aurora palette */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      /* Text */
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      /* Borders */
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      /* Accents */
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Semantic & Focus */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Syntax tokens (mapped to Aurora series) */
+      --syntax-keyword: var(--data-1);
+      --syntax-string: var(--data-2);
+      --syntax-number: var(--data-3);
+      --syntax-type: var(--data-4);
+      --syntax-comment: var(--on-surface-variant);
+
+      /* Fonts */
+      --font-headline: 'Instrument Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Aurora style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --heading-tracking: -0.025em;
+      --label-tracking: 0.06em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --sage-border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --cyan-border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --amber-border: 1px solid color-mix(in srgb, var(--data-3) 35%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --error-border: 1px solid color-mix(in srgb, var(--error) 40%, transparent);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.45rem, 1.4rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-2xs: 0.125rem;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 240ms;
+      --dur-long: 520ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Layout shell */
+    .workspace-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-3xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .workspace-shell * { min-width: 0; }
+
+    /* IDE Tab Navigation */
+    .ide-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .ide-tab-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .ide-tab-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .ide-tab-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+    .ide-tab-link.is-active {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .ide-tab-index {
+      color: var(--secondary);
+    }
+    .ide-tab-link.is-active .ide-tab-index {
+      color: var(--primary);
+    }
+    .ide-location-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Typography helpers */
+    .title-display {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .prose-copy {
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .prose-copy strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Panels & Wells (Aurora treatments 1 & 5) */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .panel-interactive:hover {
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Status / Filter Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: var(--sage-border);
+      border-radius: var(--rounded);
+      padding: var(--space-2xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+    .status-chip.is-cyan {
+      background: var(--cyan-tint);
+      color: var(--primary);
+      border: var(--cyan-border);
+    }
+    .status-chip.is-amber {
+      background: var(--amber-tint);
+      color: var(--data-3);
+      border: var(--amber-border);
+    }
+
+    /* Hero section */
+    .hero-section {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-copy {
+      display: grid;
+      gap: var(--space-lg);
+      align-content: start;
+    }
+    .breadcrumb-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .breadcrumb-accent {
+      color: var(--primary);
+    }
+
+    /* Typing command prompt */
+    .typing-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+    }
+    .typing-prompt-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 1.8em;
+    }
+    .typing-prefix {
+      color: var(--tertiary);
+    }
+    .typing-text {
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .typing-cursor {
+      display: inline-block;
+      width: 0.55ch;
+      height: 1.1em;
+      background: var(--primary);
+      vertical-align: text-bottom;
+      animation: cursor-blink 1s step-end infinite;
+    }
+    .typing-cursor.is-paused {
+      animation: none;
+      opacity: 0.45;
+    }
+    @keyframes cursor-blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    .typing-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: transparent;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .typing-toggle:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Code Editor Window */
+    .ide-window {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .ide-window-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .ide-window-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .window-dots {
+      display: inline-flex;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .window-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: var(--rounded-full);
+      background: var(--outline);
+    }
+    .window-dot.dot-1 { background: var(--data-4); }
+    .window-dot.dot-2 { background: var(--data-3); }
+    .window-dot.dot-3 { background: var(--tertiary); }
+    .ide-filename {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .ide-toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .code-well {
+      background: var(--background);
+      padding: var(--space-md);
+      overflow-x: auto;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.65;
+    }
+    .code-lines {
+      display: grid;
+      gap: var(--space-2xs);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .code-line {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: 0 var(--space-xs);
+      border-radius: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .code-line:hover {
+      background: var(--surface-container-low);
+    }
+    .line-num {
+      user-select: none;
+      text-align: right;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .line-code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: var(--on-surface);
+    }
+    .tok-kw { color: var(--syntax-keyword); }
+    .tok-str { color: var(--syntax-string); }
+    .tok-num { color: var(--syntax-number); }
+    .tok-type { color: var(--syntax-type); }
+    .tok-cmt { color: var(--syntax-comment); }
+
+    /* Tabular Key Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.85rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .metric-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-path {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Summary + Operational Flow */
+    .summary-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .summary-narrative {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .flow-diagram-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .flow-nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .flow-node-btn {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .flow-node-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container-low);
+      transform: translateY(-2px);
+    }
+    .flow-node-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--cyan-tint);
+    }
+    .flow-node-step {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .flow-node-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .flow-svg-wrap {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .flow-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .flow-detail-well {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Terminal */
+    .terminal-window {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .terminal-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .terminal-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-bottom: var(--hairline);
+    }
+    .terminal-output {
+      background: var(--background);
+      padding: var(--space-md);
+      min-height: 290px;
+      max-height: 430px;
+      overflow-y: auto;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .term-entry {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .term-cmd-line {
+      color: var(--on-surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .term-prompt {
+      color: var(--tertiary);
+    }
+    .term-body {
+      color: var(--on-surface-variant);
+      padding-left: var(--space-md);
+      border-left: 2px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .term-body .term-highlight {
+      color: var(--primary);
+    }
+    .term-body .term-ok {
+      color: var(--tertiary);
+    }
+    .term-body .term-warn {
+      color: var(--data-3);
+    }
+    .term-body .term-err {
+      color: var(--error);
+    }
+    .terminal-input-form {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-top: var(--hairline);
+    }
+    .terminal-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .input-field-group {
+      flex: 1 1 240px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .text-area {
+      min-height: 96px;
+      resize: vertical;
+      font-family: var(--font-body);
+    }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    /* Experience Timeline / Cards */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .exp-card {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+      position: relative;
+    }
+    .exp-header {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .exp-company-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .exp-company {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .exp-location {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .exp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .exp-item {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-short) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+    }
+    .exp-item.is-dimmed {
+      opacity: 0.38;
+    }
+    .exp-item.is-highlighted {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .exp-item-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Skill Bars & Inspector */
+    .skills-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .skills-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .skill-row-btn {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .skill-row-btn:hover {
+      border-color: var(--outline);
+      transform: translateX(3px);
+    }
+    .skill-row-btn[aria-pressed="true"] {
+      border-color: var(--primary);
+      background: var(--surface-container-high);
+    }
+    .skill-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .skill-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .skill-tier {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .skill-bar-track {
+      height: 0.5rem;
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: var(--rounded-full);
+      background: linear-gradient(90deg, var(--primary) 0%, var(--tertiary) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform var(--dur-long) var(--ease-out);
+    }
+    .skills-list.is-revealed .skill-bar-fill {
+      transform: scaleX(var(--bar-scale, 0.85));
+    }
+
+    /* Inspector & Web Dev Mini-Lab */
+    .inspector-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .dispatch-lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .lab-result {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border: var(--sage-border);
+      background: var(--sage-tint);
+      color: var(--tertiary);
+    }
+    .lab-result.is-mismatch {
+      border: var(--error-border);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Education & Languages */
+    .edu-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .lang-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .lang-table th, .lang-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .lang-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .lang-table td:last-child, .lang-table th:last-child {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Contact & Payload Composer */
+    .contact-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .contact-card-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .contact-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+    }
+    .contact-meta {
+      display: grid;
+      gap: var(--space-2xs);
+    }
+    .contact-value {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      overflow-wrap: anywhere;
+    }
+    .inline-feedback {
+      min-height: 1.4em;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .payload-form {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Scroll reveal animations (GPU-safe) */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .portfolio-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .hero-split,
+      .summary-split,
+      .skills-layout,
+      .edu-split,
+      .contact-split {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .workspace-shell {
+        padding: var(--space-sm) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+      .ide-tabs-bar {
+        padding: var(--space-sm);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+      .skill-bar-fill {
+        transform: scaleX(var(--bar-scale, 0.85));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="workspace-shell">
+    <!-- IDE File-Tab Navigation -->
+    <nav class="ide-tabs-bar" aria-label="Portfolio sections">
+      <ul class="ide-tab-list">
+        <li><a class="ide-tab-link is-active" href="#summary"><span class="ide-tab-index">01</span> summary.md</a></li>
+        <li><a class="ide-tab-link" href="#terminal"><span class="ide-tab-index">02</span> terminal.sh</a></li>
+        <li><a class="ide-tab-link" href="#experience"><span class="ide-tab-index">03</span> experience.log</a></li>
+        <li><a class="ide-tab-link" href="#skills"><span class="ide-tab-index">04</span> skills.json</a></li>
+        <li><a class="ide-tab-link" href="#education"><span class="ide-tab-index">05</span> education.sql</a></li>
+        <li><a class="ide-tab-link" href="#contact"><span class="ide-tab-index">06</span> contact.env</a></li>
+      </ul>
+      <span class="ide-location-note">
+        <i data-lucide="map-pin" aria-hidden="true" width="14" height="14"></i>
+        Chhatrapati Sambhajinagar, Maharashtra
+      </span>
+    </nav>
+
+    <!-- Opening Header Workspace -->
+    <header class="hero-section">
+      <div class="hero-split">
+        <div class="hero-copy">
+          <div class="breadcrumb-line">
+            <span>~/workspace</span>
+            <span>/</span>
+            <span class="breadcrumb-accent">siddharth-tribhuvan</span>
+            <span>/</span>
+            <span>portfolio.ts</span>
+          </div>
+
+          <h1 class="title-display">Siddharth Kacharu Tribhuvan</h1>
+
+          <div class="typing-bar" aria-live="polite">
+            <div class="typing-prompt-group">
+              <span class="typing-prefix">const role =</span>
+              <span id="typed-role-text" class="typing-text">Operations &amp; Data Professional</span>
+              <span id="typing-cursor" class="typing-cursor" aria-hidden="true"></span>
+            </div>
+            <button type="button" id="toggle-typing-btn" class="typing-toggle" onclick="toggleTypingAnimation()">
+              Pause typer
+            </button>
+          </div>
+
+          <p class="prose-copy">
+            Detail-oriented Operations and Data Entry Professional with <strong>5 years of experience</strong> managing high-volume data, warehouse systems, and order processing across leading supply chain and industrial organisations including <strong>DHL Supply Chain</strong> and <strong>Hilti India</strong>. Proficient in <strong>SAP</strong>, <strong>SCALE</strong>, and <strong>Order Management Systems (OMS)</strong>, backed by a <strong>Bachelor of Science in Computer Science</strong> and practical web development skills.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#terminal" onclick="focusTerminalInput()">
+              <i data-lucide="terminal" aria-hidden="true" width="16" height="16"></i>
+              Launch Terminal
+            </a>
+            <button type="button" class="btn" onclick="downloadResumeText()">
+              <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+              Export CV (.txt)
+            </button>
+            <a class="btn" href="#contact">
+              <i data-lucide="mail" aria-hidden="true" width="16" height="16"></i>
+              Contact Details
+            </a>
+          </div>
+        </div>
+
+        <!-- Syntax-Highlighted Profile Code Window -->
+        <div class="ide-window" aria-label="Syntax-highlighted profile specification">
+          <div class="ide-window-header">
+            <div class="ide-window-title-group">
+              <span class="window-dots" aria-hidden="true">
+                <span class="window-dot dot-1"></span>
+                <span class="window-dot dot-2"></span>
+                <span class="window-dot dot-3"></span>
+              </span>
+              <span id="hero-code-filename" class="ide-filename">profile.config.ts</span>
+            </div>
+            <div class="ide-toolbar-actions">
+              <button type="button" id="btn-mode-ts" class="filter-chip" aria-pressed="true" onclick="setHeroCodeMode('ts')">TS</button>
+              <button type="button" id="btn-mode-json" class="filter-chip" aria-pressed="false" onclick="setHeroCodeMode('json')">JSON</button>
+              <button type="button" id="copy-profile-code-btn" class="btn btn-compact" onclick="copyProfileCode()">Copy</button>
+            </div>
+          </div>
+          <div class="code-well">
+            <ol id="hero-code-lines" class="code-lines"></ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabular Key Figures -->
+      <div class="metrics-grid">
+        <div class="panel panel-interactive metric-tile reveal-item">
+          <span class="data-label">Track Record</span>
+          <span class="metric-value">5 Years</span>
+          <span class="metric-delta">High-volume ops &amp; data accuracy</span>
+        </div>
+        <div class="panel panel-interactive metric-tile reveal-item">
+          <span class="data-label">Key Organisations</span>
+          <span class="metric-value">DHL &amp; Hilti</span>
+          <span class="metric-delta">Bhiwandi Warehouse, Mumbai</span>
+        </div>
+        <div class="panel panel-interactive metric-tile reveal-item">
+          <span class="data-label">Enterprise Systems</span>
+          <span class="metric-value">SAP · SCALE · OMS</span>
+          <span class="metric-delta">Warehouse &amp; dispatch sync</span>
+        </div>
+        <div class="panel panel-interactive metric-tile reveal-item">
+          <span class="data-label">Academic &amp; Web Stack</span>
+          <span class="metric-value">B.Sc. CS [2024]</span>
+          <span class="metric-delta">HTML · CSS · JavaScript</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 01: Professional Summary & Operational Flow -->
+    <section id="summary" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-path">01 // summary.md</span>
+        <h2 class="section-title">Operational Accuracy Meets Computer Science Discipline</h2>
+      </div>
+
+      <div class="summary-split">
+        <div class="summary-narrative">
+          <p class="prose-copy">
+            Across five years in high-throughput logistics and industrial distribution at <strong>Bhiwandi Warehouse, Mumbai</strong>, Siddharth has worked at the intersection of physical warehouse movement and digital record integrity.
+          </p>
+          <p class="prose-copy">
+            Whether reconciling incoming and outgoing orders in <strong>OMS</strong> at DHL Supply Chain or overseeing end-to-end outbound dispatch and <strong>SAP</strong> documentation at Hilti India, every shipment depends on clean, synchronised data.
+          </p>
+          <p class="prose-copy">
+            Completed in <strong>2024</strong>, his <strong>Bachelor of Science in Computer Science</strong> alongside hands-on <strong>HTML, CSS, and JavaScript</strong> capabilities reinforces that structured approach to verification, reporting, and workflow clarity.
+          </p>
+          <div class="chip-row">
+            <span class="status-chip">High-Volume Data Entry</span>
+            <span class="status-chip is-cyan">Data Reconciliation</span>
+            <span class="status-chip is-amber">Outbound Dispatch Control</span>
+          </div>
+        </div>
+
+        <!-- Interactive Warehouse Data Flow Schematic -->
+        <div class="panel flow-diagram-panel">
+          <div class="exp-company-row">
+            <span class="data-label">Interactive Systems Pipeline</span>
+            <span class="status-chip is-cyan">Click a stage to inspect</span>
+          </div>
+
+          <div class="flow-svg-wrap">
+            <svg class="flow-svg" viewBox="0 0 640 130" role="img" aria-label="Supply chain data flow across OMS, SCALE WMS, SAP, and Reporting">
+              <defs>
+                <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+                </marker>
+              </defs>
+              <!-- Connecting lines -->
+              <line x1="145" y1="65" x2="175" y2="65" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-cyan)" />
+              <line x1="315" y1="65" x2="345" y2="65" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-cyan)" />
+              <line x1="485" y1="65" x2="515" y2="65" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-cyan)" />
+
+              <!-- Stage 1 -->
+              <g id="svg-stage-oms">
+                <rect x="12" y="25" width="132" height="80" rx="8" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="78" y="56" text-anchor="middle" fill="var(--primary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">01 · OMS</text>
+                <text x="78" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Order Intake</text>
+              </g>
+
+              <!-- Stage 2 -->
+              <g id="svg-stage-scale">
+                <rect x="180" y="25" width="132" height="80" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="246" y="56" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">02 · SCALE</text>
+                <text x="246" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Warehouse WMS</text>
+              </g>
+
+              <!-- Stage 3 -->
+              <g id="svg-stage-sap">
+                <rect x="350" y="25" width="132" height="80" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="416" y="56" text-anchor="middle" fill="var(--data-3)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">03 · SAP</text>
+                <text x="416" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Dispatch Sync</text>
+              </g>
+
+              <!-- Stage 4 -->
+              <g id="svg-stage-audit">
+                <rect x="520" y="25" width="108" height="80" rx="8" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+                <text x="574" y="56" text-anchor="middle" fill="var(--data-4)" font-family="Geist Mono, monospace" font-size="12" font-weight="600">04 · AUDIT</text>
+                <text x="574" y="78" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Reports &amp; QC</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="flow-nodes-grid">
+            <button type="button" class="flow-node-btn" data-flow="oms" aria-pressed="true" onclick="selectFlowStage('oms')">
+              <span class="flow-node-step">01 · OMS</span>
+              <span class="flow-node-title">Order Tracking</span>
+            </button>
+            <button type="button" class="flow-node-btn" data-flow="scale" aria-pressed="false" onclick="selectFlowStage('scale')">
+              <span class="flow-node-step">02 · SCALE</span>
+              <span class="flow-node-title">WMS Control</span>
+            </button>
+            <button type="button" class="flow-node-btn" data-flow="sap" aria-pressed="false" onclick="selectFlowStage('sap')">
+              <span class="flow-node-step">03 · SAP</span>
+              <span class="flow-node-title">Sales &amp; Dispatch</span>
+            </button>
+            <button type="button" class="flow-node-btn" data-flow="audit" aria-pressed="false" onclick="selectFlowStage('audit')">
+              <span class="flow-node-step">04 · AUDIT</span>
+              <span class="flow-node-title">Reports &amp; Integrity</span>
+            </button>
+          </div>
+
+          <div id="flow-detail-well" class="well flow-detail-well" aria-live="polite">
+            <span id="flow-detail-title" class="data-label">Stage 01 — Order Management Systems (OMS)</span>
+            <p id="flow-detail-copy" class="prose-copy">
+              Processed, verified, and tracked incoming and outgoing orders in OMS at DHL Supply Chain, minimising discrepancies and operational delays across daily shipments.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive Coding Terminal -->
+    <section id="terminal" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-path">02 // terminal.sh</span>
+        <h2 class="section-title">Interactive Command Terminal</h2>
+        <p class="prose-copy">
+          Query Siddharth’s profile using built-in commands below, or type directly into the shell. Press <strong>Up / Down</strong> for command history or <strong>Tab</strong> to autocomplete.
+        </p>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-toolbar">
+          <div class="ide-window-title-group">
+            <span class="window-dots" aria-hidden="true">
+              <span class="window-dot dot-1"></span>
+              <span class="window-dot dot-2"></span>
+              <span class="window-dot dot-3"></span>
+            </span>
+            <span class="ide-filename">bash — siddharth@bhiwandi-ops:~/portfolio</span>
+          </div>
+          <button type="button" class="btn btn-compact" onclick="runTerminalCommand('clear')">Clear</button>
+        </div>
+
+        <div class="terminal-presets" role="group" aria-label="Quick terminal commands">
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('help')">help</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('whoami')">whoami</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('summary')">summary</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('hilti')">hilti</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('dhl')">dhl</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('skills')">skills</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('education')">education</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('languages')">languages</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('contact')">contact</button>
+          <button type="button" class="filter-chip" onclick="runTerminalCommand('neofetch')">neofetch</button>
+        </div>
+
+        <div id="terminal-output" class="terminal-output" aria-live="polite"></div>
+
+        <form class="terminal-input-form" onsubmit="handleTerminalSubmit(event)">
+          <div class="terminal-input-row">
+            <div class="input-field-group">
+              <label for="terminal-input" class="field-label">Shell Command (try: help, hilti, dhl, skills, contact)</label>
+              <input
+                type="text"
+                id="terminal-input"
+                class="text-input"
+                placeholder="Type a command and press Enter…"
+                autocomplete="off"
+                spellcheck="false"
+                onkeydown="handleTerminalKeydown(event)"
+              >
+            </div>
+            <button type="submit" class="btn btn-primary">Execute</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Section 03: Professional Experience -->
+    <section id="experience" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-path">03 // experience.log</span>
+        <h2 class="section-title">Operations &amp; Supply Chain Experience</h2>
+        <p class="prose-copy">
+          Filter responsibilities by enterprise system or operational function to inspect how Siddharth maintains data accuracy and dispatch continuity.
+        </p>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Filter experience responsibilities">
+        <button type="button" class="filter-chip" data-exp-filter="all" aria-pressed="true" onclick="filterExperience('all')">All Responsibilities</button>
+        <button type="button" class="filter-chip" data-exp-filter="sap" aria-pressed="false" onclick="filterExperience('sap')">SAP</button>
+        <button type="button" class="filter-chip" data-exp-filter="scale" aria-pressed="false" onclick="filterExperience('scale')">SCALE WMS</button>
+        <button type="button" class="filter-chip" data-exp-filter="oms" aria-pressed="false" onclick="filterExperience('oms')">OMS</button>
+        <button type="button" class="filter-chip" data-exp-filter="audit" aria-pressed="false" onclick="filterExperience('audit')">Audit &amp; Reporting</button>
+      </div>
+
+      <div class="experience-grid">
+        <!-- Hilti India -->
+        <article class="panel panel-interactive exp-card">
+          <div class="exp-header">
+            <div class="exp-company-row">
+              <span class="exp-company">Hilti India</span>
+              <span class="exp-location">Bhiwandi Warehouse, Mumbai</span>
+            </div>
+            <h3 class="subhead">Outbound Incharge</h3>
+          </div>
+
+          <ul class="exp-list">
+            <li class="exp-item" data-tags="sap dispatch">
+              <span>Managed the entire outbound dispatch process, overseeing order picking, verification, documentation, and timely shipment release.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip is-cyan">Outbound Dispatch</span>
+                <span class="status-chip">Verification</span>
+              </div>
+            </li>
+            <li class="exp-item" data-tags="sap">
+              <span>Handled end-to-end data entry, documentation, and record maintenance in SAP and internal tracking systems with high accuracy.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip is-amber">SAP</span>
+                <span class="status-chip">Record Maintenance</span>
+              </div>
+            </li>
+            <li class="exp-item" data-tags="sap">
+              <span>Coordinated order processing and inventory updates, ensuring timely synchronisation between sales orders and warehouse dispatch.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip is-cyan">Order Sync</span>
+                <span class="status-chip">Inventory Updates</span>
+              </div>
+            </li>
+            <li class="exp-item" data-tags="audit">
+              <span>Audited existing records to identify and correct errors, improving overall data integrity and reporting efficiency.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip is-amber">Record Auditing</span>
+                <span class="status-chip">Data Integrity</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <!-- DHL Supply Chain -->
+        <article class="panel panel-interactive exp-card">
+          <div class="exp-header">
+            <div class="exp-company-row">
+              <span class="exp-company">DHL Supply Chain</span>
+              <span class="exp-location">Bhiwandi Warehouse, Mumbai</span>
+            </div>
+            <h3 class="subhead">Data Entry Operator (DEO)</h3>
+          </div>
+
+          <ul class="exp-list">
+            <li class="exp-item" data-tags="scale sap">
+              <span>Handled daily data entry operations with high accuracy across SCALE and SAP systems to support warehouse and logistics workflows.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip is-cyan">SCALE WMS</span>
+                <span class="status-chip is-amber">SAP</span>
+              </div>
+            </li>
+            <li class="exp-item" data-tags="oms">
+              <span>Processed, verified, and tracked incoming and outgoing orders using OMS, minimising discrepancies and delays.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip is-cyan">OMS</span>
+                <span class="status-chip">Order Verification</span>
+              </div>
+            </li>
+            <li class="exp-item" data-tags="audit">
+              <span>Generated routine operational and inventory reports to assist supervisors in tracking stock levels and shipment status.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip is-amber">Inventory Reporting</span>
+                <span class="status-chip">Stock Tracking</span>
+              </div>
+            </li>
+            <li class="exp-item" data-tags="scale audit">
+              <span>Collaborated with warehouse and dispatch teams to resolve data mismatches and maintain smooth supply chain workflows.</span>
+              <div class="exp-item-tags">
+                <span class="status-chip">Team Coordination</span>
+                <span class="status-chip is-amber">Mismatch Resolution</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 04: Interactive Skills & Web Development Sandbox -->
+    <section id="skills" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-path">04 // skills.json</span>
+        <h2 class="section-title">Interactive Skill Matrix &amp; Web Engineering</h2>
+        <p class="prose-copy">
+          Bars indicate relative operational depth across Siddharth’s 5-year supply chain tenure and Computer Science training. Select any skill row to inspect its verified workplace application.
+        </p>
+      </div>
+
+      <div class="chip-row" role="group" aria-label="Filter skills by domain">
+        <button type="button" class="filter-chip" data-skill-cat="all" aria-pressed="true" onclick="filterSkills('all')">All Skills</button>
+        <button type="button" class="filter-chip" data-skill-cat="erp" aria-pressed="false" onclick="filterSkills('erp')">ERP &amp; Supply Chain</button>
+        <button type="button" class="filter-chip" data-skill-cat="ops" aria-pressed="false" onclick="filterSkills('ops')">Operations &amp; Data</button>
+        <button type="button" class="filter-chip" data-skill-cat="web" aria-pressed="false" onclick="filterSkills('web')">Web &amp; Office</button>
+      </div>
+
+      <div class="skills-layout">
+        <div id="skills-list" class="skills-list"></div>
+
+        <div class="inspector-stack">
+          <!-- Selected Skill Inspector -->
+          <div class="ide-window" aria-live="polite">
+            <div class="ide-window-header">
+              <div class="ide-window-title-group">
+                <span class="window-dots" aria-hidden="true">
+                  <span class="window-dot dot-1"></span>
+                  <span class="window-dot dot-2"></span>
+                  <span class="window-dot dot-3"></span>
+                </span>
+                <span id="inspector-filename" class="ide-filename">skill.inspector.json</span>
+              </div>
+              <span id="inspector-category-badge" class="status-chip is-cyan">ERP &amp; Supply Chain</span>
+            </div>
+            <div class="well" style="border: 0; border-radius: 0;">
+              <h3 id="inspector-title" class="subhead">SAP (Enterprise Resource Planning)</h3>
+              <p id="inspector-desc" class="prose-copy" style="margin-top: var(--space-sm);">
+                Used daily across both Hilti India and DHL Supply Chain for end-to-end data entry, documentation, record maintenance, and synchronising sales orders with warehouse dispatch.
+              </p>
+            </div>
+            <div class="code-well" style="border-top: var(--hairline);">
+              <ol id="inspector-code-lines" class="code-lines"></ol>
+            </div>
+          </div>
+
+          <!-- Web Development Mini-Lab (HTML / CSS / JS applied to Operations) -->
+          <div class="panel">
+            <div class="exp-company-row" style="margin-bottom: var(--space-sm);">
+              <span class="data-label">Web Dev Applied Mini-Lab (HTML · CSS · JS)</span>
+              <span class="status-chip">Interactive Checksum</span>
+            </div>
+            <p class="prose-copy" style="margin-bottom: var(--space-md);">
+              A compact front-end order reconciliation utility demonstrating how JavaScript validation supports warehouse pick-and-pack verification.
+            </p>
+            <div class="dispatch-lab-grid">
+              <div class="input-field-group">
+                <label for="lab-order-id" class="field-label">Order Ref</label>
+                <input type="text" id="lab-order-id" class="text-input" value="ORD-4082" oninput="evaluateDispatchLab()">
+              </div>
+              <div class="input-field-group">
+                <label for="lab-ordered-qty" class="field-label">Sales Qty</label>
+                <input type="number" id="lab-ordered-qty" class="text-input" value="24" min="1" oninput="evaluateDispatchLab()">
+              </div>
+              <div class="input-field-group">
+                <label for="lab-picked-qty" class="field-label">Picked Qty</label>
+                <input type="number" id="lab-picked-qty" class="text-input" value="24" min="0" oninput="evaluateDispatchLab()">
+              </div>
+            </div>
+            <div id="lab-result" class="lab-result" style="margin-top: var(--space-md);" aria-live="polite">
+              [PASS] ORD-4082 verified: 24 / 24 units matched — ready for SAP dispatch release.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Education & Languages -->
+    <section id="education" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-path">05 // education.sql</span>
+        <h2 class="section-title">Education &amp; Multilingual Proficiency</h2>
+      </div>
+
+      <div class="edu-split">
+        <div class="ide-window">
+          <div class="ide-window-header">
+            <div class="ide-window-title-group">
+              <span class="window-dots" aria-hidden="true">
+                <span class="window-dot dot-1"></span>
+                <span class="window-dot dot-2"></span>
+                <span class="window-dot dot-3"></span>
+              </span>
+              <span class="ide-filename">academic_record.sql</span>
+            </div>
+            <span class="status-chip">Class of 2024</span>
+          </div>
+          <div class="well" style="border: 0; border-radius: 0;">
+            <h3 class="subhead">Bachelor of Science (B.Sc.) in Computer Science</h3>
+            <p class="prose-copy" style="margin-top: var(--space-xs);">
+              <strong>Modern College of Computer Science</strong>, Chhatrapati Sambhajinagar — Graduated <strong>2024</strong>.
+            </p>
+          </div>
+          <div class="code-well" style="border-top: var(--hairline);">
+            <ol class="code-lines">
+              <li class="code-line"><span class="line-num">1</span><span class="line-code"><span class="tok-kw">SELECT</span> degree, graduation_year, institution, city</span></li>
+              <li class="code-line"><span class="line-num">2</span><span class="line-code"><span class="tok-kw">FROM</span> education_records</span></li>
+              <li class="code-line"><span class="line-num">3</span><span class="line-code"><span class="tok-kw">WHERE</span> candidate = <span class="tok-str">'Siddharth Kacharu Tribhuvan'</span>;</span></li>
+              <li class="code-line"><span class="line-num">4</span><span class="line-code"><span class="tok-cmt">-- Result: B.Sc. Computer Science | 2024 | Modern College of Computer Science</span></span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="data-label">Languages &amp; Productivity Tools</span>
+          <table class="lang-table" style="margin-top: var(--space-md);">
+            <thead>
+              <tr>
+                <th>Domain / Language</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Marathi</td>
+                <td>Spoken &amp; Written</td>
+              </tr>
+              <tr>
+                <td>Hindi</td>
+                <td>Spoken &amp; Written</td>
+              </tr>
+              <tr>
+                <td>English</td>
+                <td>Professional Working</td>
+              </tr>
+              <tr>
+                <td>Web Development</td>
+                <td>HTML, CSS, JavaScript</td>
+              </tr>
+              <tr>
+                <td>MS Office Suite</td>
+                <td>Excel &amp; Word</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Contact & Payload Composer -->
+    <section id="contact" class="section-block reveal-item">
+      <div class="section-header">
+        <span class="section-path">06 // contact.env</span>
+        <h2 class="section-title">Direct Contact &amp; Outreach Payload</h2>
+        <p class="prose-copy">
+          Reach out directly via phone or email, or compose a structured outreach note below to copy straight into your email client.
+        </p>
+      </div>
+
+      <div class="contact-split">
+        <div class="panel contact-card-list">
+          <span class="data-label">Verified Coordinates</span>
+
+          <div class="contact-item">
+            <div class="contact-meta">
+              <span class="data-label">Email Address</span>
+              <span class="contact-value">tribhuvansiddharth256@gmail.com</span>
+            </div>
+            <button type="button" class="btn btn-compact" onclick="copyContactValue('tribhuvansiddharth256@gmail.com', 'Email address')">
+              Copy Email
+            </button>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-meta">
+              <span class="data-label">Telephone</span>
+              <span class="contact-value">+91-9307971929</span>
+            </div>
+            <button type="button" class="btn btn-compact" onclick="copyContactValue('+91-9307971929', 'Phone number')">
+              Copy Phone
+            </button>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-meta">
+              <span class="data-label">Location</span>
+              <span class="contact-value">Chhatrapati Sambhajinagar, Maharashtra</span>
+            </div>
+            <span class="status-chip is-cyan">India (IST)</span>
+          </div>
+
+          <div id="contact-feedback" class="inline-feedback" aria-live="polite"></div>
+        </div>
+
+        <!-- Structured Outreach Composer -->
+        <div class="ide-window">
+          <div class="ide-window-header">
+            <div class="ide-window-title-group">
+              <span class="window-dots" aria-hidden="true">
+                <span class="window-dot dot-1"></span>
+                <span class="window-dot dot-2"></span>
+                <span class="window-dot dot-3"></span>
+              </span>
+              <span class="ide-filename">outreach.payload.txt</span>
+            </div>
+            <button type="button" class="btn btn-compact btn-primary" onclick="copyFormattedInquiry()">Copy Message</button>
+          </div>
+
+          <div class="panel" style="border: 0; border-radius: 0; background: transparent;">
+            <form class="payload-form" onsubmit="event.preventDefault(); copyFormattedInquiry();">
+              <div class="input-field-group">
+                <label for="inq-name" class="field-label">Your Name / Organisation</label>
+                <input type="text" id="inq-name" class="text-input" placeholder="e.g. Hiring Manager, Logistics Operations" oninput="updateInquiryPreview()">
+              </div>
+              <div class="input-field-group">
+                <label for="inq-topic" class="field-label">Role or Opportunity</label>
+                <input type="text" id="inq-topic" class="text-input" placeholder="e.g. Outbound Operations / SAP &amp; Data Specialist" oninput="updateInquiryPreview()">
+              </div>
+              <div class="input-field-group">
+                <label for="inq-msg" class="field-label">Message</label>
+                <textarea id="inq-msg" class="text-area" placeholder="Write a brief note regarding the opportunity…" oninput="updateInquiryPreview()"></textarea>
+              </div>
+            </form>
+
+            <div class="code-well" style="margin-top: var(--space-md); border: var(--hairline); border-radius: var(--rounded);">
+              <ol id="inquiry-preview-lines" class="code-lines"></ol>
+            </div>
+            <div id="inquiry-feedback" class="inline-feedback" style="margin-top: var(--space-sm);" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="portfolio-footer">
+      <span>Siddharth Kacharu Tribhuvan · Operations, Supply Chain &amp; Computer Science Portfolio</span>
+      <span>Compiled from Siddharth_Tribhuvan_Resume.txt · English (UK)</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Grounded Data Stores (backtick literals for safety) ---
+    const TYPING_ROLES = [
+      `Operations & Data Professional (5 Years)`,
+      `Outbound Incharge — Hilti India`,
+      `Data Entry Operator — DHL Supply Chain`,
+      `SAP, SCALE WMS & OMS Practitioner`,
+      `B.Sc. Computer Science [2024] & Web Dev`
+    ];
+
+    const HERO_SNIPPETS = {
+      ts: [
+        `<span class="tok-kw">interface</span> <span class="tok-type">CandidateProfile</span> {`,
+        `  name: <span class="tok-type">string</span>;`,
+        `  experienceYears: <span class="tok-type">number</span>;`,
+        `  systems: <span class="tok-type">string</span>[];`,
+        `  organisations: <span class="tok-type">string</span>[];`,
+        `}`,
+        ``,
+        `<span class="tok-kw">export const</span> profile: <span class="tok-type">CandidateProfile</span> = {`,
+        `  name: <span class="tok-str">'Siddharth Kacharu Tribhuvan'</span>,`,
+        `  location: <span class="tok-str">'Chhatrapati Sambhajinagar, Maharashtra'</span>,`,
+        `  experienceYears: <span class="tok-num">5</span>,`,
+        `  systems: [<span class="tok-str">'SAP'</span>, <span class="tok-str">'SCALE WMS'</span>, <span class="tok-str">'OMS'</span>],`,
+        `  organisations: [<span class="tok-str">'Hilti India'</span>, <span class="tok-str">'DHL Supply Chain'</span>],`,
+        `  education: <span class="tok-str">'B.Sc. Computer Science (2024)'</span>,`,
+        `  webStack: [<span class="tok-str">'HTML'</span>, <span class="tok-str">'CSS'</span>, <span class="tok-str">'JavaScript'</span>]`,
+        `};`
+      ],
+      json: [
+        `{`,
+        `  <span class="tok-kw">"name"</span>: <span class="tok-str">"Siddharth Kacharu Tribhuvan"</span>,`,
+        `  <span class="tok-kw">"location"</span>: <span class="tok-str">"Chhatrapati Sambhajinagar, Maharashtra"</span>,`,
+        `  <span class="tok-kw">"experienceYears"</span>: <span class="tok-num">5</span>,`,
+        `  <span class="tok-kw">"erpAndSupplyChain"</span>: [<span class="tok-str">"SAP"</span>, <span class="tok-str">"SCALE WMS"</span>, <span class="tok-str">"OMS"</span>],`,
+        `  <span class="tok-kw">"organisations"</span>: [<span class="tok-str">"Hilti India"</span>, <span class="tok-str">"DHL Supply Chain"</span>],`,
+        `  <span class="tok-kw">"warehouseBase"</span>: <span class="tok-str">"Bhiwandi Warehouse, Mumbai"</span>,`,
+        `  <span class="tok-kw">"education"</span>: <span class="tok-str">"B.Sc. Computer Science (2024)"</span>,`,
+        `  <span class="tok-kw">"webDevelopment"</span>: [<span class="tok-str">"HTML"</span>, <span class="tok-str">"CSS"</span>, <span class="tok-str">"JavaScript"</span>],`,
+        `  <span class="tok-kw">"languages"</span>: [<span class="tok-str">"Marathi"</span>, <span class="tok-str">"Hindi"</span>, <span class="tok-str">"English"</span>]`,
+        `}`
+      ]
+    };
+
+    const FLOW_STAGES = {
+      oms: {
+        title: `Stage 01 — Order Management Systems (OMS)`,
+        copy: `Processed, verified, and tracked incoming and outgoing orders using OMS at DHL Supply Chain, minimising discrepancies and operational delays.`
+      },
+      scale: {
+        title: `Stage 02 — SCALE (Warehouse Management System)`,
+        copy: `Executed high-accuracy daily warehouse data entry across SCALE and SAP to support inward, storage, and dispatch workflows at Bhiwandi Warehouse.`
+      },
+      sap: {
+        title: `Stage 03 — SAP & Outbound Dispatch Control`,
+        copy: `Managed end-to-end outbound dispatch, record maintenance, and timely synchronisation between sales orders and warehouse dispatch at Hilti India.`
+      },
+      audit: {
+        title: `Stage 04 — Record Auditing & Supervisor Reporting`,
+        copy: `Audited existing records to identify and correct errors, while generating routine operational and inventory reports on stock levels and shipment status.`
+      }
+    };
+
+    const SKILLS_DATA = [
+      {
+        id: `sap`,
+        name: `SAP`,
+        category: `erp`,
+        categoryLabel: `ERP & Supply Chain`,
+        tier: `Core Production · 5 Yrs`,
+        scale: 0.94,
+        description: `Used across both Hilti India and DHL Supply Chain for end-to-end data entry, documentation, record maintenance, and synchronising sales orders with warehouse dispatch.`,
+        code: [
+          `<span class="tok-kw">const</span> sapModule = {`,
+          `  organisations: [<span class="tok-str">'Hilti India'</span>, <span class="tok-str">'DHL Supply Chain'</span>],`,
+          `  functions: [<span class="tok-str">'Order Sync'</span>, <span class="tok-str">'Dispatch Records'</span>, <span class="tok-str">'Audits'</span>],`,
+          `  accuracyFocus: <span class="tok-str">'Zero-mismatch documentation'</span>`,
+          `};`
+        ]
+      },
+      {
+        id: `scale`,
+        name: `SCALE (Warehouse Management System)`,
+        category: `erp`,
+        categoryLabel: `ERP & Supply Chain`,
+        tier: `Core Production`,
+        scale: 0.90,
+        description: `Handled daily warehouse data entry operations with high accuracy in SCALE at DHL Supply Chain to support smooth logistics and inventory workflows.`,
+        code: [
+          `<span class="tok-kw">const</span> scaleWms = {`,
+          `  site: <span class="tok-str">'Bhiwandi Warehouse, Mumbai'</span>,`,
+          `  employer: <span class="tok-str">'DHL Supply Chain'</span>,`,
+          `  scope: <span class="tok-str">'Daily WMS entry &amp; stock tracking'</span>`,
+          `};`
+        ]
+      },
+      {
+        id: `oms`,
+        name: `Order Management Systems (OMS)`,
+        category: `erp`,
+        categoryLabel: `ERP & Supply Chain`,
+        tier: `Core Production`,
+        scale: 0.90,
+        description: `Processed, verified, and tracked incoming and outgoing orders in OMS, minimising discrepancies and delays across warehouse teams.`,
+        code: [
+          `<span class="tok-kw">const</span> omsWorkflow = {`,
+          `  direction: [<span class="tok-str">'Incoming'</span>, <span class="tok-str">'Outgoing'</span>],`,
+          `  tasks: [<span class="tok-str">'Processing'</span>, <span class="tok-str">'Verification'</span>, <span class="tok-str">'Tracking'</span>],`,
+          `  outcome: <span class="tok-str">'Minimised order discrepancies'</span>`,
+          `};`
+        ]
+      },
+      {
+        id: `data-entry`,
+        name: `High-Volume Data Entry & Verification`,
+        category: `ops`,
+        categoryLabel: `Operations & Data`,
+        tier: `Primary Speciality`,
+        scale: 0.96,
+        description: `Five years of high-volume data entry, reconciliation, and record auditing — identifying and correcting discrepancies to improve reporting efficiency.`,
+        code: [
+          `<span class="tok-kw">const</span> dataIntegrity = {`,
+          `  experienceYears: <span class="tok-num">5</span>,`,
+          `  disciplines: [<span class="tok-str">'Data Entry'</span>, <span class="tok-str">'Reconciliation'</span>, <span class="tok-str">'Audits'</span>],`,
+          `  impact: <span class="tok-str">'Higher data integrity &amp; fewer delays'</span>`,
+          `};`
+        ]
+      },
+      {
+        id: `dispatch`,
+        name: `Inventory Tracking & Order Processing`,
+        category: `ops`,
+        categoryLabel: `Operations & Data`,
+        tier: `Lead Operational`,
+        scale: 0.92,
+        description: `Oversaw the complete outbound dispatch cycle at Hilti India — order picking, verification, documentation, and timely shipment release.`,
+        code: [
+          `<span class="tok-kw">const</span> outboundControl = {`,
+          `  role: <span class="tok-str">'Outbound Incharge'</span>,`,
+          `  stages: [<span class="tok-str">'Picking'</span>, <span class="tok-str">'Verification'</span>, <span class="tok-str">'Release'</span>],`,
+          `  coordination: <span class="tok-str">'Sales orders &lt;-&gt; Warehouse'</span>`,
+          `};`
+        ]
+      },
+      {
+        id: `reporting`,
+        name: `Operational Reporting & MS Office (Excel, Word)`,
+        category: `ops`,
+        categoryLabel: `Operations & Data`,
+        tier: `Daily Operations`,
+        scale: 0.88,
+        description: `Generated routine operational and inventory reports using Excel and Word to assist supervisors in monitoring stock levels and shipment status.`,
+        code: [
+          `<span class="tok-kw">const</span> reportingTools = {`,
+          `  suite: [<span class="tok-str">'MS Excel'</span>, <span class="tok-str">'MS Word'</span>],`,
+          `  outputs: [<span class="tok-str">'Stock Level Reports'</span>, <span class="tok-str">'Shipment Logs'</span>],`,
+          `  audience: <span class="tok-str">'Warehouse Supervisors &amp; Dispatch'</span>`,
+          `};`
+        ]
+      },
+      {
+        id: `web-html-css`,
+        name: `HTML & CSS`,
+        category: `web`,
+        categoryLabel: `Web & Office`,
+        tier: `Practical & Academic`,
+        scale: 0.78,
+        description: `Semantic HTML structure and responsive CSS layouts backed by a B.Sc. in Computer Science (2024) and practical front-end development.`,
+        code: [
+          `<span class="tok-kw">const</span> markupAndStyle = {`,
+          `  languages: [<span class="tok-str">'HTML5'</span>, <span class="tok-str">'CSS3'</span>],`,
+          `  foundation: <span class="tok-str">'B.Sc. Computer Science (2024)'</span>,`,
+          `  focus: <span class="tok-str">'Structured, accessible interfaces'</span>`,
+          `};`
+        ]
+      },
+      {
+        id: `web-js`,
+        name: `JavaScript`,
+        category: `web`,
+        categoryLabel: `Web & Office`,
+        tier: `Practical & Academic`,
+        scale: 0.75,
+        description: `Client-side interactivity, DOM updates, and data validation logic supporting clean browser tools and structured workflows.`,
+        code: [
+          `<span class="tok-kw">function</span> <span class="tok-type">verifyPick</span>(salesQty, pickedQty) {`,
+          `  <span class="tok-kw">return</span> salesQty === pickedQty`,
+          `    ? <span class="tok-str">'READY_FOR_DISPATCH'</span>`,
+          `    : <span class="tok-str">'FLAG_DISCREPANCY'</span>;`,
+          `}`
+        ]
+      }
+    ];
+
+    const TERMINAL_COMMANDS = {
+      help: [
+        `<span class="term-highlight">Available Commands:</span>`,
+        `  <span class="term-ok">whoami</span>     — Display candidate identity &amp; current location`,
+        `  <span class="term-ok">summary</span>    — Read 5-year professional summary`,
+        `  <span class="term-ok">hilti</span>      — Inspect Outbound Incharge role at Hilti India`,
+        `  <span class="term-ok">dhl</span>        — Inspect Data Entry Operator role at DHL Supply Chain`,
+        `  <span class="term-ok">skills</span>     — List ERP, operations &amp; web development skills`,
+        `  <span class="term-ok">education</span>  — View B.Sc. Computer Science [2024] record`,
+        `  <span class="term-ok">languages</span>  — View spoken &amp; written languages`,
+        `  <span class="term-ok">contact</span>    — Print phone, email &amp; location`,
+        `  <span class="term-ok">neofetch</span>   — Print compact IDE system summary`,
+        `  <span class="term-ok">clear</span>      — Clear terminal buffer`
+      ],
+      whoami: [
+        `<span class="term-highlight">Siddharth Kacharu Tribhuvan</span>`,
+        `Role Focus  : Operations &amp; Data Entry Professional | B.Sc. Computer Science`,
+        `Location    : Chhatrapati Sambhajinagar, Maharashtra`,
+        `Experience  : 5 Years (DHL Supply Chain, Hilti India — Bhiwandi Warehouse)`
+      ],
+      summary: [
+        `<span class="term-highlight">[Professional Summary]</span>`,
+        `Detail-oriented Operations and Data Entry Professional with 5 years of experience`,
+        `managing high-volume data, warehouse systems, and order processing across DHL`,
+        `Supply Chain and Hilti India. Proficient in SAP, SCALE, and OMS, backed by a`,
+        `B.Sc. in Computer Science (2024) and practical Web Development skills.`
+      ],
+      hilti: [
+        `<span class="term-highlight">Outbound Incharge — Hilti India (Bhiwandi Warehouse, Mumbai)</span>`,
+        `  * Managed full outbound dispatch: picking, verification, documentation &amp; release.`,
+        `  * Handled end-to-end data entry &amp; record maintenance in SAP &amp; tracking systems.`,
+        `  * Coordinated order processing and inventory updates for sales-to-dispatch sync.`,
+        `  * Audited existing records to correct errors and improve reporting efficiency.`
+      ],
+      dhl: [
+        `<span class="term-highlight">Data Entry Operator (DEO) — DHL Supply Chain (Bhiwandi Warehouse, Mumbai)</span>`,
+        `  * Executed daily high-accuracy data entry across SCALE WMS and SAP systems.`,
+        `  * Processed, verified, and tracked incoming/outgoing orders in OMS.`,
+        `  * Generated routine operational and inventory reports for warehouse supervisors.`,
+        `  * Collaborated with warehouse &amp; dispatch teams to resolve data mismatches.`
+      ],
+      skills: [
+        `<span class="term-highlight">[Core Skills Matrix]</span>`,
+        `  ERP &amp; Supply Chain : SAP, SCALE (Warehouse Management System), OMS`,
+        `  Operations &amp; Data  : High-Volume Data Entry, Verification &amp; Reconciliation,`,
+        `                       Inventory Tracking, Order Processing, Reporting`,
+        `  Web &amp; Office       : HTML, CSS, JavaScript, MS Office (Excel, Word)`
+      ],
+      education: [
+        `<span class="term-highlight">[Education]</span>`,
+        `  Degree      : Bachelor of Science (B.Sc.) in Computer Science [2024]`,
+        `  Institution : Modern College of Computer Science, Chhatrapati Sambhajinagar`
+      ],
+      languages: [
+        `<span class="term-highlight">[Languages]</span>`,
+        `  * Marathi`,
+        `  * Hindi`,
+        `  * English`
+      ],
+      contact: [
+        `<span class="term-highlight">[Contact Coordinates]</span>`,
+        `  Location : Chhatrapati Sambhajinagar, Maharashtra`,
+        `  Phone    : +91-9307971929`,
+        `  Email    : tribhuvansiddharth256@gmail.com`
+      ],
+      neofetch: [
+        `<span class="term-ok">siddharth@bhiwandi-ops</span>`,
+        `----------------------`,
+        `<span class="term-highlight">Tenure</span>    : 5 Years Operations &amp; Data`,
+        `<span class="term-highlight">ERP/WMS</span>   : SAP · SCALE · OMS`,
+        `<span class="term-highlight">Employers</span> : Hilti India · DHL Supply Chain`,
+        `<span class="term-highlight">Degree</span>    : B.Sc. Computer Science [2024]`,
+        `<span class="term-highlight">Web</span>       : HTML · CSS · JavaScript`,
+        `<span class="term-highlight">Languages</span> : Marathi · Hindi · English`
+      ]
+    };
+
+    // --- State ---
+    let typingPaused = false;
+    let roleIdx = 0;
+    let charIdx = TYPING_ROLES[0].length;
+    let isDeleting = false;
+    let typingTimer = null;
+    let currentHeroCodeMode = 'ts';
+    let currentSkillCategory = 'all';
+    let selectedSkillId = 'sap';
+    const commandHistory = [];
+    let historyPointer = -1;
+
+    // --- Typing Header Effect ---
+    function scheduleTypingStep() {
+      if (typingPaused) return;
+      const target = document.getElementById('typed-role-text');
+      if (!target) return;
+
+      const currentRole = TYPING_ROLES[roleIdx];
+      let delay = 55;
+
+      if (!isDeleting) {
+        charIdx++;
+        target.textContent = currentRole.slice(0, charIdx);
+        if (charIdx >= currentRole.length) {
+          isDeleting = true;
+          delay = 1900;
+        }
+      } else {
+        charIdx--;
+        target.textContent = currentRole.slice(0, charIdx);
+        delay = 28;
+        if (charIdx <= 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % TYPING_ROLES.length;
+          delay = 360;
+        }
+      }
+      typingTimer = setTimeout(scheduleTypingStep, delay);
+    }
+
+    function toggleTypingAnimation() {
+      const btn = document.getElementById('toggle-typing-btn');
+      const cursor = document.getElementById('typing-cursor');
+      const target = document.getElementById('typed-role-text');
+      typingPaused = !typingPaused;
+
+      if (typingPaused) {
+        clearTimeout(typingTimer);
+        if (target) target.textContent = TYPING_ROLES[roleIdx];
+        if (btn) btn.textContent = 'Resume typer';
+        if (cursor) cursor.classList.add('is-paused');
+      } else {
+        if (btn) btn.textContent = 'Pause typer';
+        if (cursor) cursor.classList.remove('is-paused');
+        isDeleting = true;
+        charIdx = TYPING_ROLES[roleIdx].length;
+        typingTimer = setTimeout(scheduleTypingStep, 900);
+      }
+    }
+
+    // --- Hero Code Window ---
+    function renderCodeLines(containerEl, linesArray) {
+      if (!containerEl) return;
+      containerEl.innerHTML = linesArray.map(function (lineHtml, idx) {
+        return `<li class="code-line"><span class="line-num">${idx + 1}</span><span class="line-code">${lineHtml || ' '}</span></li>`;
+      }).join('');
+    }
+
+    function setHeroCodeMode(mode) {
+      currentHeroCodeMode = mode === 'json' ? 'json' : 'ts';
+      const filenameEl = document.getElementById('hero-code-filename');
+      const btnTs = document.getElementById('btn-mode-ts');
+      const btnJson = document.getElementById('btn-mode-json');
+      const linesEl = document.getElementById('hero-code-lines');
+
+      if (filenameEl) filenameEl.textContent = currentHeroCodeMode === 'json' ? 'profile.config.json' : 'profile.config.ts';
+      if (btnTs) btnTs.setAttribute('aria-pressed', String(currentHeroCodeMode === 'ts'));
+      if (btnJson) btnJson.setAttribute('aria-pressed', String(currentHeroCodeMode === 'json'));
+      renderCodeLines(linesEl, HERO_SNIPPETS[currentHeroCodeMode]);
+    }
+
+    function copyProfileCode() {
+      const linesEl = document.getElementById('hero-code-lines');
+      const btn = document.getElementById('copy-profile-code-btn');
+      if (!linesEl) return;
+      const plainText = Array.from(linesEl.querySelectorAll('.line-code')).map(function (el) {
+        return el.textContent;
+      }).join('\n');
+      copyTextSafe(plainText, function () {
+        if (!btn) return;
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      });
+    }
+
+    // --- Interactive Flow Diagram ---
+    function selectFlowStage(stageKey) {
+      const stage = FLOW_STAGES[stageKey];
+      if (!stage) return;
+
+      document.querySelectorAll('.flow-node-btn').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.flow === stageKey));
+      });
+
+      const strokeMap = {
+        oms: 'svg-stage-oms',
+        scale: 'svg-stage-scale',
+        sap: 'svg-stage-sap',
+        audit: 'svg-stage-audit'
+      };
+      Object.keys(strokeMap).forEach(function (k) {
+        const g = document.getElementById(strokeMap[k]);
+        if (!g) return;
+        const rect = g.querySelector('rect');
+        if (rect) {
+          rect.setAttribute('stroke', k === stageKey ? 'var(--primary)' : 'var(--outline)');
+          rect.setAttribute('stroke-width', k === stageKey ? '2' : '1.5');
+        }
+      });
+
+      const titleEl = document.getElementById('flow-detail-title');
+      const copyEl = document.getElementById('flow-detail-copy');
+      if (titleEl) titleEl.textContent = stage.title;
+      if (copyEl) copyEl.textContent = stage.copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // --- Interactive Terminal ---
+    function appendTerminalEntry(cmdText, outputLines) {
+      const out = document.getElementById('terminal-output');
+      if (!out) return;
+
+      const entry = document.createElement('div');
+      entry.className = 'term-entry';
+
+      const cmdLine = document.createElement('div');
+      cmdLine.className = 'term-cmd-line';
+      const safeCmd = escapeHtml(cmdText);
+      cmdLine.innerHTML = `<span class="term-prompt">siddharth@portfolio:~$</span> <span>${safeCmd}</span>`;
+      entry.appendChild(cmdLine);
+
+      const body = document.createElement('div');
+      body.className = 'term-body';
+      body.innerHTML = outputLines.map(function (line) {
+        return `<div>${line}</div>`;
+      }).join('');
+      entry.appendChild(body);
+
+      out.appendChild(entry);
+      out.scrollTop = out.scrollHeight;
+    }
+
+    function runTerminalCommand(rawCmd) {
+      const cmd = String(rawCmd || '').trim().toLowerCase();
+      const out = document.getElementById('terminal-output');
+      if (!cmd) return;
+
+      if (cmd === 'clear') {
+        if (out) out.innerHTML = '';
+        return;
+      }
+
+      commandHistory.unshift(cmd);
+      historyPointer = -1;
+
+      if (TERMINAL_COMMANDS[cmd]) {
+        appendTerminalEntry(cmd, TERMINAL_COMMANDS[cmd]);
+      } else {
+        const safe = cmd.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        appendTerminalEntry(cmd, [
+          `<span class="term-err">Command not found: '${safe}'</span>`,
+          `Type <span class="term-ok">help</span> to view available commands.`
+        ]);
+      }
+    }
+
+    function handleTerminalSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('terminal-input');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      input.value = '';
+      runTerminalCommand(val);
+    }
+
+    function handleTerminalKeydown(event) {
+      const input = document.getElementById('terminal-input');
+      if (!input) return;
+
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (historyPointer + 1 < commandHistory.length) {
+          historyPointer++;
+          input.value = commandHistory[historyPointer];
+        }
+      } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (historyPointer > 0) {
+          historyPointer--;
+          input.value = commandHistory[historyPointer];
+        } else {
+          historyPointer = -1;
+          input.value = '';
+        }
+      } else if (event.key === 'Tab') {
+        event.preventDefault();
+        const prefix = input.value.trim().toLowerCase();
+        if (!prefix) return;
+        const match = Object.keys(TERMINAL_COMMANDS).concat(['clear']).find(function (c) {
+          return c.startsWith(prefix);
+        });
+        if (match) input.value = match;
+      }
+    }
+
+    function focusTerminalInput() {
+      const input = document.getElementById('terminal-input');
+      if (input) {
+        setTimeout(function () { input.focus(); }, 250);
+      }
+    }
+
+    // --- Experience Filtering ---
+    function filterExperience(tag) {
+      document.querySelectorAll('[data-exp-filter]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.expFilter === tag));
+      });
+
+      document.querySelectorAll('.exp-item').forEach(function (item) {
+        const itemTags = (item.dataset.tags || '').split(' ');
+        if (tag === 'all') {
+          item.classList.remove('is-dimmed', 'is-highlighted');
+        } else if (itemTags.includes(tag)) {
+          item.classList.remove('is-dimmed');
+          item.classList.add('is-highlighted');
+        } else {
+          item.classList.add('is-dimmed');
+          item.classList.remove('is-highlighted');
+        }
+      });
+    }
+
+    // --- Skills Matrix & Inspector ---
+    function renderSkillsList() {
+      const container = document.getElementById('skills-list');
+      if (!container) return;
+
+      const filtered = SKILLS_DATA.filter(function (s) {
+        return currentSkillCategory === 'all' || s.category === currentSkillCategory;
+      });
+
+      if (!filtered.some(function (s) { return s.id === selectedSkillId; }) && filtered.length > 0) {
+        selectedSkillId = filtered[0].id;
+      }
+
+      container.innerHTML = filtered.map(function (skill) {
+        const isSelected = skill.id === selectedSkillId;
+        return `
+          <button
+            type="button"
+            class="skill-row-btn"
+            aria-pressed="${isSelected}"
+            onclick="selectSkill('${skill.id}')"
+          >
+            <div class="skill-row-top">
+              <span class="skill-name">${skill.name}</span>
+              <span class="skill-tier">${skill.tier}</span>
+            </div>
+            <div class="skill-bar-track" aria-hidden="true">
+              <div class="skill-bar-fill" style="--bar-scale: ${skill.scale};"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      updateSkillInspector();
+    }
+
+    function filterSkills(category) {
+      currentSkillCategory = category;
+      document.querySelectorAll('[data-skill-cat]').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.skillCat === category));
+      });
+      renderSkillsList();
+    }
+
+    function selectSkill(skillId) {
+      selectedSkillId = skillId;
+      renderSkillsList();
+    }
+
+    function updateSkillInspector() {
+      const skill = SKILLS_DATA.find(function (s) { return s.id === selectedSkillId; }) || SKILLS_DATA[0];
+      if (!skill) return;
+
+      const fnEl = document.getElementById('inspector-filename');
+      const badgeEl = document.getElementById('inspector-category-badge');
+      const titleEl = document.getElementById('inspector-title');
+      const descEl = document.getElementById('inspector-desc');
+      const codeEl = document.getElementById('inspector-code-lines');
+
+      if (fnEl) fnEl.textContent = `${skill.id}.spec.ts`;
+      if (badgeEl) badgeEl.textContent = skill.categoryLabel;
+      if (titleEl) titleEl.textContent = skill.name;
+      if (descEl) descEl.textContent = skill.description;
+      renderCodeLines(codeEl, skill.code);
+    }
+
+    // --- Web Dev Applied Mini-Lab ---
+    function evaluateDispatchLab() {
+      const orderEl = document.getElementById('lab-order-id');
+      const orderedEl = document.getElementById('lab-ordered-qty');
+      const pickedEl = document.getElementById('lab-picked-qty');
+      const resultEl = document.getElementById('lab-result');
+      if (!orderEl || !orderedEl || !pickedEl || !resultEl) return;
+
+      const ref = orderEl.value.trim() || 'ORD-0000';
+      const ordered = parseInt(orderedEl.value, 10);
+      const picked = parseInt(pickedEl.value, 10);
+
+      if (Number.isNaN(ordered) || Number.isNaN(picked) || ordered < 1 || picked < 0) {
+        resultEl.className = 'lab-result is-mismatch';
+        resultEl.textContent = `[HOLD] ${ref}: Enter valid positive quantities (Sales Qty ≥ 1, Picked Qty ≥ 0).`;
+        return;
+      }
+
+      if (ordered === picked) {
+        resultEl.className = 'lab-result';
+        resultEl.textContent = `[PASS] ${ref} verified: ${picked} / ${ordered} units matched — ready for SAP dispatch release.`;
+      } else {
+        const diff = picked - ordered;
+        const sign = diff > 0 ? `+${diff} excess` : `${diff} short`;
+        resultEl.className = 'lab-result is-mismatch';
+        resultEl.textContent = `[HOLD] ${ref} mismatch (${sign}): reconcile OMS & SCALE counts before shipment release.`;
+      }
+    }
+
+    // --- Copy & Outreach Payload ---
+    function copyTextSafe(text, onDone) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(function () {
+          if (onDone) onDone();
+        }).catch(function () {
+          fallbackCopy(text, onDone);
+        });
+      } else {
+        fallbackCopy(text, onDone);
+      }
+    }
+
+    function fallbackCopy(text, onDone) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (onDone) onDone();
+    }
+
+    function copyContactValue(value, label) {
+      const fb = document.getElementById('contact-feedback');
+      copyTextSafe(value, function () {
+        if (fb) fb.textContent = `${label} copied to clipboard: ${value}`;
+      });
+    }
+
+    function buildInquiryText() {
+      const nameEl = document.getElementById('inq-name');
+      const topicEl = document.getElementById('inq-topic');
+      const msgEl = document.getElementById('inq-msg');
+      const sender = (nameEl && nameEl.value.trim()) || 'Hiring Team';
+      const topic = (topicEl && topicEl.value.trim()) || 'Operations & Supply Chain Opportunity';
+      const body = (msgEl && msgEl.value.trim()) || 'Hello Siddharth, we reviewed your experience across SAP, SCALE WMS, and OMS and would like to connect.';
+
+      return [
+        `TO: tribhuvansiddharth256@gmail.com`,
+        `SUBJECT: ${topic}`,
+        `FROM: ${sender}`,
+        ``,
+        body
+      ].join('\n');
+    }
+
+    function updateInquiryPreview() {
+      const linesEl = document.getElementById('inquiry-preview-lines');
+      if (!linesEl) return;
+      const nameEl = document.getElementById('inq-name');
+      const topicEl = document.getElementById('inq-topic');
+      const msgEl = document.getElementById('inq-msg');
+
+      const sender = escapeHtml((nameEl && nameEl.value.trim()) || 'Hiring Team');
+      const topic = escapeHtml((topicEl && topicEl.value.trim()) || 'Operations & Supply Chain Opportunity');
+      const body = escapeHtml((msgEl && msgEl.value.trim()) || 'Hello Siddharth, we reviewed your experience across SAP, SCALE WMS, and OMS and would like to connect.');
+
+      renderCodeLines(linesEl, [
+        `<span class="tok-kw">TO:</span> <span class="tok-str">tribhuvansiddharth256@gmail.com</span>`,
+        `<span class="tok-kw">SUBJECT:</span> <span class="tok-str">${topic}</span>`,
+        `<span class="tok-kw">FROM:</span> <span class="tok-str">${sender}</span>`,
+        `<span class="tok-cmt">// Message body</span>`,
+        `<span>${body}</span>`
+      ]);
+    }
+
+    function copyFormattedInquiry() {
+      const fb = document.getElementById('inquiry-feedback');
+      const payload = buildInquiryText();
+      copyTextSafe(payload, function () {
+        if (fb) fb.textContent = `Outreach message copied — paste directly into your email client.`;
+      });
+    }
+
+    // --- Export Plain-Text CV ---
+    function downloadResumeText() {
+      const content = [
+        `SIDDHARTH KACHARU TRIBHUVAN`,
+        `Chhatrapati Sambhajinagar, Maharashtra | +91-9307971929 | tribhuvansiddharth256@gmail.com`,
+        ``,
+        `PROFESSIONAL SUMMARY`,
+        `Detail-oriented Operations and Data Entry Professional with 5 years of experience managing`,
+        `high-volume data, warehouse systems, and order processing across leading supply chain and`,
+        `industrial organisations including DHL Supply Chain and Hilti India. Proficient in SAP, SCALE,`,
+        `and Order Management Systems (OMS), backed by a Bachelor of Science in Computer Science and`,
+        `practical Web Development skills. Committed to maintaining high data accuracy, refining`,
+        `workflows, and supporting seamless operations.`,
+        ``,
+        `CORE SKILLS`,
+        `- ERP & Supply Chain: SAP, SCALE (Warehouse Management System), Order Management Systems (OMS)`,
+        `- Operations & Data: High-Volume Data Entry, Data Verification & Reconciliation, Inventory Tracking, Order Processing, Reporting`,
+        `- Web Development & Office: HTML, CSS, JavaScript, MS Office (Excel, Word)`,
+        ``,
+        `PROFESSIONAL EXPERIENCE`,
+        `Outbound Incharge — Hilti India — Bhiwandi Warehouse, Mumbai`,
+        `* Managed the entire outbound dispatch process, overseeing order picking, verification, documentation, and timely shipment release.`,
+        `* Handled end-to-end data entry, documentation, and record maintenance in SAP and internal tracking systems with high accuracy.`,
+        `* Coordinated order processing and inventory updates, ensuring timely synchronisation between sales orders and warehouse dispatch.`,
+        `* Audited existing records to identify and correct errors, improving overall data integrity and reporting efficiency.`,
+        ``,
+        `Data Entry Operator (DEO) — DHL Supply Chain — Bhiwandi Warehouse, Mumbai`,
+        `* Handled daily data entry operations with high accuracy across SCALE and SAP systems to support warehouse and logistics workflows.`,
+        `* Processed, verified, and tracked incoming and outgoing orders using OMS, minimising discrepancies and delays.`,
+        `* Generated routine operational and inventory reports to assist supervisors in tracking stock levels and shipment status.`,
+        `* Collaborated with warehouse and dispatch teams to resolve data mismatches and maintain smooth supply chain workflows.`,
+        ``,
+        `EDUCATION`,
+        `Bachelor of Science (B.Sc.) in Computer Science [2024]`,
+        `Modern College of Computer Science, Chhatrapati Sambhajinagar`,
+        ``,
+        `LANGUAGES`,
+        `Marathi, Hindi, English`
+      ].join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'Siddharth_Tribhuvan_CV.txt'
+        });
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Siddharth_Tribhuvan_CV.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // --- Scroll Reveals & Active Tab Sync ---
+    function setupObservers() {
+      const revealEls = document.querySelectorAll('.reveal-item');
+      const skillsList = document.getElementById('skills-list');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        revealEls.forEach(function (el) { revealObserver.observe(el); });
+
+        if (skillsList) {
+          const skillBarObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                skillsList.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          skillBarObserver.observe(skillsList);
+        }
+
+        const sectionObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute('id');
+              document.querySelectorAll('.ide-tab-link').forEach(function (link) {
+                const href = link.getAttribute('href');
+                link.classList.toggle('is-active', href === `#${id}`);
+              });
+            }
+          });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll('section[id]').forEach(function (sec) {
+          sectionObserver.observe(sec);
+        });
+      } else {
+        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        if (skillsList) skillsList.classList.add('is-revealed');
+      }
+    }
+
+    // --- Initialisation ---
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      setHeroCodeMode('ts');
+      renderSkillsList();
+      updateInquiryPreview();
+      evaluateDispatchLab();
+
+      // Seed interactive terminal with initial session boot
+      appendTerminalEntry('whoami', TERMINAL_COMMANDS.whoami);
+      appendTerminalEntry('help', TERMINAL_COMMANDS.help);
+
+      setupObservers();
+
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        isDeleting = true;
+        typingTimer = setTimeout(scheduleTypingStep, 1600);
+      } else {
+        const cursor = document.getElementById('typing-cursor');
+        if (cursor) cursor.classList.add('is-paused');
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
